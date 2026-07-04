@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.2 Operating Systems & Multitasking - Flipped Learning</title>
+    <style>
+        :root {
+            --primary-heading: #007BA6;
+            --keyword-color: #C62828;
+            --body-text: #333333;
+            --instruction-color: #00796B;
+            --url-links: #0056B3;
+            --bg-light: #FAFAFA;
+            --card-bg: #FFFFFF;
+            --border-color: #E0E0E0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: var(--body-text);
+            background-color: var(--bg-light);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: var(--primary-heading);
+            font-size: 2rem;
+            border-bottom: 3px solid var(--primary-heading);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: var(--primary-heading);
+            font-size: 1.5rem;
+            margin-top: 1.8rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            color: var(--primary-heading);
+            font-size: 1.2rem;
+            margin-top: 1.2rem;
+        }
+
+        .keyword {
+            color: var(--keyword-color);
+            font-weight: bold;
+        }
+
+        .instruction {
+            color: var(--instruction-color);
+            font-weight: bold;
+            background-color: #E8F5E9;
+            padding: 10px 15px;
+            border-left: 5px solid var(--instruction-color);
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+
+        p, li {
+            font-size: 1.1rem;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: var(--url-links);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Video Container */
+        .video-box {
+            background: #000;
+            color: #FFF;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .video-box iframe, .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, #005F83 0%, #00364C 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Sections */
+        .section-block {
+            background: #FFF;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        /* Interactive Quiz Styles */
+        .quiz-option {
+            display: block;
+            background: #F5F5F5;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+
+        .quiz-option:hover {
+            background: #EEEEEE;
+        }
+
+        .quiz-option.correct {
+            background: #C8E6C9;
+            border-color: #81C784;
+            color: #1B5E20;
+        }
+
+        .quiz-option.incorrect {
+            background: #FFCDD2;
+            border-color: #E57373;
+            color: #B71C1C;
+        }
+
+        /* Feedback Boxes */
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Scaffolding and Answer Toggles */
+        .scaffold-btn, .answer-btn {
+            background-color: #FFF;
+            color: var(--primary-heading);
+            border: 2px solid var(--primary-heading);
+            padding: 8px 16px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+
+        .scaffold-btn:hover, .answer-btn:hover {
+            background-color: var(--primary-heading);
+            color: #FFF;
+        }
+
+        .scaffold-content, .answer-content {
+            display: none;
+            background: #F9F9F9;
+            padding: 15px;
+            border-left: 4px solid var(--primary-heading);
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        /* Diagram Box */
+        .diagram-container {
+            background: #F0F4F8;
+            border: 1px dashed var(--primary-heading);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .diagram-step {
+            display: inline-block;
+            background: white;
+            padding: 10px;
+            border: 2px solid #007BA6;
+            border-radius: 4px;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .arrow {
+            font-size: 1.2rem;
+            color: var(--primary-heading);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Topic 1.2: Operating Systems & Multitasking</h1>
+    
+    <div class="section-block">
+        <h2>1. Flipped Learning Video</h2>
+        <div class="instruction">
+            INSTRUCTION: Watch this introductory video before exploring the deep dive below. Take brief notes on what an OS does.
+        </div>
+        <div class="video-box">
+            <div class="video-placeholder">
+                <span style="font-size: 3rem; margin-bottom: 10px;">📺</span>
+                <h3>Operating Systems & Multitasking Core Concepts</h3>
+                <p style="font-size: 0.9rem; max-width: 500px;">[Video Placeholder: Embed your dynamic walkthrough video or curated explanation here]</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-block">
+        <h2>2. Deep Dive Study Notes</h2>
+        
+        <h3>1.2.1 The Role of the Operating System</h3>
+        <p>An <span class="keyword">Operating System (OS)</span> is core system software that manages computer hardware, software resources, and provides common services for computer programs. Without it, a computer cannot function efficiently.</p>
+        
+        <p>The specification requires you to know <strong>five core management tasks</strong> performed by the OS:</p>
+        <ol>
+            <li><strong>User Interface (UI):</strong> Allows the user to interact with the computer system (e.g., Command Line Interfaces or Graphical User Interfaces).</li>
+            <li><strong>User Management:</strong> Organises user accounts, handles authentication (passwords/biometrics), and manages security permissions across files.</li>
+            <li><strong>Peripheral Management:</strong> Uses special software components called device drivers to communicate with external hardware devices (such as printers, mice, and keyboards).</li>
+            <li><strong>Process Management:</strong> Allocates CPU execution time to competing programs to ensure smooth performance.</li>
+            <li><strong>Memory Management:</strong> Controls and coordinates the computer's primary memory (RAM), allocating addresses to active software tasks and preventing them from overwriting each other.</li>
+        </ol>
+
+        <h3>1.2.2 Multitasking & Core Operations</h3>
+        <p><span class="keyword">Multitasking</span> is the logical execution of multiple jobs simultaneously by switching between them quickly. Since an individual CPU core can only execute one instruction at a exact millisecond, the OS creates the illusion of running tasks together using three operations:</p>
+        
+        <ul>
+            <li><span class="keyword">Time Sharing:</span> The system allocates small slices of time (quanta) to each running process in a round-robin or priority sequence.</li>
+            <li><span class="keyword">Context Switching:</span> The process of storing the exact state (registers and variables) of an active task so it can be paused, and loading the saved state of another task to resume execution.</li>
+            <li><span class="keyword">Interrupt Handling:</span> Managing signal items sent by hardware or software to tell the CPU that an event requires immediate attention.</li>
+        </ul>
+
+        <h4>The Interrupt Handling Cycle</h4>
+        <p>When an interrupt is triggered, the CPU temporarily stops what it is doing and follows this strict process[cite: 4551, 4647]:</p>
+        
+        <div class="diagram-container">
+            <div class="diagram-step">1. Suspends Currently Running Process [cite: 4551]</div>
+            <div class="arrow">⬇️</div>
+            <div class="diagram-step">2. Saves Current Status to a Stack Frame [cite: 4647]</div>
+            <div class="arrow">⬇️</div>
+            <div class="diagram-step">3. Executes the Interrupt Service Routine (ISR) [cite: 4551, 4647]</div>
+            <div class="arrow">⬇️</div>
+            <div class="diagram-step">4. Pops Saved Status from Stack Frame [cite: 4647]</div>
+            <div class="arrow">⬇️</div>
+            <div class="diagram-step">5. Resumes Suspended Process Execution [cite: 4551]</div>
+        </div>
+
+        <p><strong>Benefits:</strong> Highly efficient CPU use; allows critical safety and user input updates to override non-urgent processing loops.<br>
+        <strong>Drawbacks:</strong> Significant processor resource overhead is spent saving and swapping files during excessive context switches.</p>
+    </div>
+
+    <div class="section-block">
+        <h2>3. Quick Check: Knowledge Recall</h2>
+        <div class="instruction">
+            INSTRUCTION: Click on the correct answer option below to test your immediate memory.
+        </div>
+        
+        <p><strong>Question: Which management duty handles loading and saving states of register data during CPU process changes?</strong></p>
+        <div id="quiz-container">
+            <div class="quiz-option" onclick="checkAnswer(this, false, 'Memory management allocates RAM addresses, it does not cycle register contents directly.')">A) Memory Management</div>
+            <div class="quiz-option" onclick="checkAnswer(this, true, 'Spot on! Context switching handles saving and recovering register snapshots during multitasking switches.')">B) Context Switching</div>
+            <div class="quiz-option" onclick="checkAnswer(this, false, 'Peripheral management communicates with external hardware using drivers.')">C) Peripheral Management</div>
+        </div>
+        <div id="quiz-feedback" class="feedback"></div>
+    </div>
+
+    <div class="section-block">
+        <h2>4. Authentic Exam Practice</h2>
+        <div class="instruction">
+            INSTRUCTION: Use the scaffolding buttons if you get stuck. Attempt to draft your answer in a notebook before opening the model answer keys.
+        </div>
+
+        <h3>Question 1 (2 Marks)</h3>
+        <p>Two essential roles of an operating system are user interface provision and process management. Identify two <strong>other</strong> fundamental roles of an operating system[cite: 4534, 4637].</p>
+        
+        <button class="scaffold-btn" onclick="toggleElement('scaffold-1')">💡 Show Scaffolding Hint</button>
+        <button class="answer-btn" onclick="toggleElement('answer-1')">👁️ Show Model Answer</button>
+
+        <div id="scaffold-1" class="scaffold-content">
+            <strong>Hint:</strong> Think about how files remain safely separate or how your computer successfully talks to hardware like printers and game controllers.
+        </div>
+        <div id="answer-1" class="answer-content">
+            <strong>Model Answer (Any two from)[cite: 4534, 4637]:</strong><br>
+            • Memory Management [cite: 4533]<br>
+            • Peripheral Management / Device Management [cite: 4436, 4637]<br>
+            • User Management 
+        </div>
+
+        <h3>Question 2 (2 Marks)</h3>
+        <p>Describe what occurs during a <strong>Context Switch</strong> when a multitasking OS pauses an ongoing application.</p>
+
+        <button class="scaffold-btn" onclick="toggleElement('scaffold-2')">💡 Show Scaffolding Hint</button>
+        <button class="answer-btn" onclick="toggleElement('answer-2')">👁️ Show Model Answer</button>
+
+        <div id="scaffold-2" class="scaffold-content">
+            <strong>Hint:</strong> Think about what information must be written down before the system looks away to another program, so it can pick up exactly where it left off.
+        </div>
+        <div id="answer-2" class="answer-content">
+            <strong>Model Answer:</strong><br>
+            The current state of the registers and program variables of the running process are saved securely (often onto a stack frame)[cite: 4647]. Then, the previously stored state information for the incoming process is reloaded into the CPU registers to resume execution.
+        </div>
+    </div>
+
+    <div class="section-block">
+        <h2>5. Further Reading & Explore</h2>
+        <div class="instruction">
+            INSTRUCTION: Click the resource links below if you wish to build deeper conceptual extensions before class.
+        </div>
+        <ul>
+            <li><a href="https://www.geeksforgeeks.org/operating-system-w3s/" target="_blank">GeeksforGeeks Guide to Systems Architecture (External Link)</a></li>
+            <li><a href="https://student.pearson.com" target="_blank">Pearson ActiveLearn Platform Student Login (External Link)</a></li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function checkAnswer(element, isCorrect, feedbackText) {
+        // Reset all options
+        const options = document.querySelectorAll('.quiz-option');
+        options.forEach(opt => {
+            opt.classList.remove('correct', 'incorrect');
+        });
+
+        // Add class to chosen item
+        if(isCorrect) {
+            element.classList.add('correct');
+        } else {
+            element.classList.add('incorrect');
+        }
+
+        // Output text display
+        const feedbackBox = document.getElementById('quiz-feedback');
+        feedbackBox.style.display = 'block';
+        feedbackBox.innerHTML = feedbackText;
+        feedbackBox.style.color = isCorrect ? 'var(--instruction-color)' : 'var(--keyword-color)';
+    }
+
+    function toggleElement(id) {
+        const item = document.getElementById(id);
+        if(item.style.display === 'block') {
+            item.style.display = 'none';
+        } else {
+            item.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
